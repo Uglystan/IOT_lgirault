@@ -8,7 +8,7 @@ spec:
   - http: # BLoc avec les regles de routage HTTP
       paths:
       - pathType: Prefix
-        path: "/" # Gestion des path, on pourrait avoir / et /api avec une gestion differente mais ici avec Prefix et "/" tout fonctionne app1.com/test ou app1.com/lol
+        path: "/" # Gestion des path, recupere tout par default
         backend: # Destination vers laquelle traefik transmet la requete.
           service:
             name: app-service # Service cible
@@ -36,7 +36,7 @@ spec:
     spec:
       containers:
       - name: app
-        image: wil42/playground:v2
+        image: wil42/playground:v1
         ports:
         - containerPort: 8888
 
